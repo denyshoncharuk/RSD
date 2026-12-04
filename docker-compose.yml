@@ -1,0 +1,22 @@
+# PostgreSQL для книгарні.  Запуск: docker compose up -d   Скинути: docker compose down -v
+# Порт хоста 5434 (5432 часто зайнятий локальним Postgres).
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bookshop-postgres
+    environment:
+      POSTGRES_DB: bookshop
+      POSTGRES_USER: bookshop
+      POSTGRES_PASSWORD: bookshop
+    ports:
+      - "5434:5432"
+    volumes:
+      - bookshop-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookshop -d bookshop"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  bookshop-pgdata:

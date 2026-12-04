@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: bookshop
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/bookshop}
+    username: ${SPRING_DATASOURCE_USERNAME:bookshop}
+    password: ${SPRING_DATASOURCE_PASSWORD:bookshop}
+
+  # Усю схему (таблиці, FTS-колонка, індекс, тригер, стартові дані) веде Liquibase.
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  jpa:
+    hibernate:
+      ddl-auto: validate      # Hibernate лише перевіряє схему, не змінює її
+    # show-sql вмикається змінною (див. README, розділ N+1): SPRING_JPA_SHOW_SQL=true
+    show-sql: ${SPRING_JPA_SHOW_SQL:false}
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8080}

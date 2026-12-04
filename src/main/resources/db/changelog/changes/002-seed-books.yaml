@@ -1,0 +1,28 @@
+# Стартові дані (автори й книги).
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-books
+      author: bookshop
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO authors (name, country) VALUES ('Іван Франко', 'Україна');
+              INSERT INTO authors (name, country) VALUES ('Леся Українка', 'Україна');
+              INSERT INTO authors (name, country) VALUES ('Тарас Шевченко', 'Україна');
+              INSERT INTO authors (name, country) VALUES ('Михайло Коцюбинський', 'Україна');
+              INSERT INTO authors (name, country) VALUES ('Джордж Орвелл', 'Велика Британія');
+              INSERT INTO authors (name, country) VALUES ('Френк Герберт', 'США');
+              INSERT INTO authors (name, country) VALUES ('Айзек Азімов', 'США');
+              INSERT INTO authors (name, country) VALUES ('Агата Крісті', 'Велика Британія');
+              INSERT INTO books (title, author_id, price, publication_year, genre, description) VALUES ('Захар Беркут', 1, 245.0, 1883, 'Історичний роман', 'Історична повість про боротьбу карпатської громади тухольців проти монгольської навали.');
+              INSERT INTO books (title, author_id, price, publication_year, genre, description) VALUES ('Лісова пісня', 2, 199.0, 1911, 'Драма-феєрія', 'Драма-феєрія про кохання Мавки та Лукаша на тлі волинського лісу.');
+              INSERT INTO books (title, author_id, price, publication_year, genre, description) VALUES ('Кобзар', 3, 320.0, 1840, 'Поезія', 'Збірка поезій Тараса Шевченка, що стала символом української літератури.');
+              INSERT INTO books (title, author_id, price, publication_year, genre, description) VALUES ('Тіні забутих предків', 4, 175.5, 1911, 'Повість', 'Повість про кохання Івана і Марічки в гуцульських Карпатах.');
+              INSERT INTO books (title, author_id, price, publication_year, genre, description) VALUES ('1984', 5, 260.0, 1949, 'Антиутопія', 'Роман-антиутопія про тоталітарне суспільство, де Великий Брат стежить за кожним.');
+              INSERT INTO books (title, author_id, price, publication_year, genre, description) VALUES ('Колгосп тварин', 5, 150.0, 1945, 'Сатира', 'Алегорична повість-казка про тварин, які захопили владу на фермі.');
+              INSERT INTO books (title, author_id, price, publication_year, genre, description) VALUES ('Дюна', 6, 410.0, 1965, 'Наукова фантастика', 'Епічна фантастика про пустельну планету Арракіс і боротьбу за прянощі.');
+              INSERT INTO books (title, author_id, price, publication_year, genre, description) VALUES ('Я, робот', 7, 230.0, 1950, 'Наукова фантастика', 'Збірка оповідань про роботів і три закони робототехніки.');
+              INSERT INTO books (title, author_id, price, publication_year, genre, description) VALUES ('Фундація', 7, 285.0, 1951, 'Наукова фантастика', 'Роман про падіння галактичної імперії та науку психоісторії.');
+              INSERT INTO books (title, author_id, price, publication_year, genre, description) VALUES ('Вбивство у Східному експресі', 8, 210.0, 1934, 'Детектив', 'Детектив: Еркюль Пуаро розслідує вбивство у засніженому потязі.');
+              INSERT INTO books (title, author_id, price, publication_year, genre, description) VALUES ('Мойсей', 1, 280.0, 1905, 'Поезія', 'Поема про біблійного пророка, який веде народ до землі обітованої.');
+              INSERT INTO books (title, author_id, price, publication_year, genre, description) VALUES ('Фата моргана', 4, 190.0, 1910, 'Повість', 'Повість про українське село на початку двадцятого століття.');

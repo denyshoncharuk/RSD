@@ -1,0 +1,68 @@
+# Схема точно відповідає сутностям Author і Book (ddl-auto: validate).
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-authors-books
+      author: bookshop
+      changes:
+        - createTable:
+            tableName: authors
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints: { primaryKey: true, nullable: false }
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints: { nullable: false }
+              - column:
+                  name: country
+                  type: varchar(100)
+        - createTable:
+            tableName: books
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints: { primaryKey: true, nullable: false }
+              - column:
+                  name: title
+                  type: varchar(255)
+                  constraints: { nullable: false }
+              - column:
+                  name: author_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_books_author
+                    references: authors(id)
+              - column:
+                  name: price
+                  type: numeric(19, 2)
+                  constraints: { nullable: false }
+              - column:
+                  name: publication_year
+                  type: integer
+                  constraints: { nullable: false }
+              - column:
+                  name: genre
+                  type: varchar(100)
+                  constraints: { nullable: false }
+              - column:
+                  name: cover_url
+                  type: varchar(500)
+              - column:
+                  name: description
+                  type: varchar(2000)
+        - createIndex:
+            tableName: books
+            indexName: idx_books_author_id
+            columns:
+              - column: { name: author_id }
+        - createIndex:
+            tableName: books
+            indexName: idx_books_genre
+            columns:
+              - column: { name: genre }
